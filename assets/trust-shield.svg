@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
+  <defs>
+    <linearGradient id="ts" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="22" fill="#F0FDFA"/>
+  <circle cx="180" cy="110" r="82" fill="#CCFBF1"/>
+  <path d="M180 38 L242 64 V112 C242 152 215 182 180 194 C145 182 118 152 118 112 V64 Z" fill="url(#ts)"/>
+  <path d="M154 114 L172 132 L208 94" stroke="#FFFFFF" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="24" width="96" height="26" rx="13" fill="#FFFFFF" stroke="#99F6E4"/>
+  <text x="72" y="41" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#0F766E">AADHAAR KYC</text>
+  <rect x="236" y="168" width="102" height="26" rx="13" fill="#FEF3C7" stroke="#FDE68A"/>
+  <text x="287" y="185" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#B45309">POLICE VERIFIED</text>
+</svg>

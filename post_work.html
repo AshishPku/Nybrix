@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Post Work | Nybrix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#0F766E',
+            'brand-light': '#14B8A6',
+            'brand-soft': '#CCFBF1',
+            'brand-tint': '#F0FDFA',
+            'accent': '#F59E0B',
+            'accent-deep': '#D97706',
+            'accent-soft': '#FEF3C7',
+            'surface': '#F5F9F8',
+            'card': '#FFFFFF',
+            'ink': '#0F172A',
+            'muted': '#64748B',
+            'line': '#E2ECE9',
+            'success': '#15803D',
+            'danger': '#DC2626',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Chivo Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --nb-bg: #F5F9F8;
+      --nb-surface: #FFFFFF;
+      --nb-ink: #0F172A;
+      --nb-muted: #64748B;
+      --nb-primary: #0F766E;
+      --nb-accent: #F59E0B;
+      --nb-border: #E2ECE9;
+      --nb-shadow: 0 10px 28px rgba(15, 118, 110, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0F766E, #0D9488);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-accent {
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.24);
+      transition: transform 0.16s ease;
+    }
+    .btn-accent:active { transform: scale(0.97); }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid var(--nb-border);
+      box-shadow: var(--nb-shadow);
+    }
+    .post-fab-icon {
+      width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: linear-gradient(145deg, #0F766E, #14B8A6); color: #FFFFFF; font-size: 26px;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.34), 0 0 0 4px #E6FAF6;
+      margin-top: -16px;
+      transition: transform 0.16s ease;
+    }
+    .post-fab-icon:active { transform: scale(0.93); }
+
+    /* Desktop Android Device Presentation Board */
+    html, body { min-height: 100%; background: #E6EFEF; margin: 0; font-family: 'Inter', sans-serif; color: var(--nb-ink); }
+    body {
+      min-height: 100vh; padding: 54px 20px 36px; display: flex; align-items: flex-start; justify-content: center; position: relative;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.9), transparent 32%), radial-gradient(circle at 85% 85%, rgba(20,184,166,0.18), transparent 38%);
+    }
+    body::before {
+      content: "NYBRIX / VERIFIED WORK NEAR ME • ANDROID PROTOTYPE";
+      position: absolute; top: 20px; left: 26px; font: 800 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: #335552;
+    }
+    body::after {
+      content: "MATERIAL 3 LIGHT • 390 × 844";
+      position: absolute; top: 20px; right: 26px; font: 700 10px Inter, Arial, sans-serif; letter-spacing: .12em; color: #5C7A77;
+    }
+    .app-shell {
+      width: 390px; max-width: 390px; height: min(844px, calc(100vh - 96px)); min-height: 660px; max-height: 844px;
+      margin: 0 auto; position: relative; overflow: hidden;
+      border: 9px solid #0F172A; border-radius: 42px; background: var(--nb-bg);
+      box-shadow: 0 0 0 1px #FFFFFF, 0 26px 70px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column;
+    }
+    .app-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    nav[aria-label="Main navigation"] {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 30;
+    }
+
+    /* Native Full-Screen Smooth Experience on Mobile Android Devices */
+    @media (max-width: 480px) {
+      body { padding: 0 !important; background: var(--nb-bg) !important; }
+      body::before, body::after { display: none !important; }
+      .app-shell {
+        width: 100vw !important; max-width: 100vw !important;
+        height: 100dvh !important; max-height: none !important; min-height: 100dvh !important;
+        border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-scroll pb-[88px]">
+      <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-line px-4 py-3 flex items-center justify-between">
+        <a href="home_discover.html" aria-label="Back" class="w-9 h-9 rounded-full bg-white border border-line flex items-center justify-center text-ink">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1 class="font-display font-extrabold text-base text-ink">Post Short-Term Work</h1>
+        <span class="px-2.5 py-1 rounded-full bg-brand-soft text-brand text-[10px] font-bold">₹29 FLAT</span>
+      </header>
+
+      <main class="px-4 pt-4 flex flex-col gap-4">
+        <section class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-ink">1. What kind of work?</label>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="setWorkType('Cleaning', 149, 'Clean my 2 BHK flat tomorrow morning (mopping, kitchen & 2 bathrooms)', this)" class="wt-btn p-2.5 rounded-xl bg-brand text-white flex flex-col items-center gap-1 text-[11px] font-bold">
+              <span class="material-symbols-outlined text-[20px]">cleaning_services</span><span>Clean</span>
+            </button>
+            <button type="button" onclick="setWorkType('Catering', 165, 'Need uniformed servers for a 35-guest birthday dinner catering setup', this)" class="wt-btn p-2.5 rounded-xl bg-white border border-line text-ink flex flex-col items-center gap-1 text-[11px] font-semibold">
+              <span class="material-symbols-outlined text-[20px] text-accent-deep">restaurant</span><span>Catering</span>
+            </button>
+            <button type="button" onclick="setWorkType('Childcare', 199, 'Need a verified babysitter for my 4-year-old for 3 hours this evening', this)" class="wt-btn p-2.5 rounded-xl bg-white border border-line text-ink flex flex-col items-center gap-1 text-[11px] font-semibold">
+              <span class="material-symbols-outlined text-[20px] text-sky-600">child_care</span><span>Kids</span>
+            </button>
+            <button type="button" onclick="setWorkType('Tuition', 249, 'Need a local Math & Science tutor for Class 8 exam revision (2 hours)', this)" class="wt-btn p-2.5 rounded-xl bg-white border border-line text-ink flex flex-col items-center gap-1 text-[11px] font-semibold">
+              <span class="material-symbols-outlined text-[20px] text-indigo-600">school</span><span>Tuition</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-1.5">
+          <label for="job-desc" class="text-xs font-bold text-ink">2. Describe your requirement</label>
+          <textarea id="job-desc" rows="3" class="w-full p-3 rounded-2xl bg-white border border-line text-sm text-ink focus:border-brand focus:ring-0">Clean my 2 BHK flat tomorrow morning (mopping, kitchen &amp; 2 bathrooms)</textarea>
+        </section>
+
+        <section class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-2xl card-soft flex flex-col gap-2">
+            <span class="text-[11px] font-bold text-muted uppercase">Verified People</span>
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="chgCount(-1)" class="w-8 h-8 rounded-full bg-surface border border-line font-bold text-ink">−</button>
+              <span id="pro-count" class="font-mono font-bold text-lg text-ink">2</span>
+              <button type="button" onclick="chgCount(1)" class="w-8 h-8 rounded-full bg-brand text-white font-bold">+</button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl card-soft flex flex-col gap-2">
+            <span class="text-[11px] font-bold text-muted uppercase">Duration (Hrs)</span>
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="chgHours(-0.5)" class="w-8 h-8 rounded-full bg-surface border border-line font-bold text-ink">−</button>
+              <span id="pro-hours" class="font-mono font-bold text-lg text-ink">2.0</span>
+              <button type="button" onclick="chgHours(0.5)" class="w-8 h-8 rounded-full bg-brand text-white font-bold">+</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="p-3.5 rounded-2xl card-soft flex flex-col gap-2.5">
+          <span class="text-xs font-bold text-ink">3. When do you need them?</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="pickSlot(this)" class="slot-btn py-2 rounded-xl bg-surface border border-line text-xs font-semibold text-ink">In 15 min</button>
+            <button type="button" onclick="pickSlot(this)" class="slot-btn py-2 rounded-xl bg-brand text-white text-xs font-bold">Tomorrow 10AM</button>
+            <button type="button" onclick="pickSlot(this)" class="slot-btn py-2 rounded-xl bg-surface border border-line text-xs font-semibold text-ink">Pick Time</button>
+          </div>
+        </section>
+
+        <section class="p-3.5 rounded-2xl card-soft flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-ink">4. OTP-Locked Task Checklist</span>
+            <span class="text-[10px] font-bold text-brand">Fair Billing</span>
+          </div>
+          <p class="text-[11px] text-muted">End-OTP unlocks only after these items are marked done by you.</p>
+          <div class="flex flex-wrap gap-1.5 mt-1">
+            <span class="px-2.5 py-1 rounded-full bg-brand-tint border border-brand-soft text-[11px] font-semibold text-brand">✓ Sweeping &amp; Mopping</span>
+            <span class="px-2.5 py-1 rounded-full bg-brand-tint border border-brand-soft text-[11px] font-semibold text-brand">✓ 2 Bathrooms</span>
+            <span class="px-2.5 py-1 rounded-full bg-brand-tint border border-brand-soft text-[11px] font-semibold text-brand">✓ Kitchen Slab</span>
+          </div>
+        </section>
+
+        <section class="p-4 rounded-2xl bg-white border-2 border-brand/25 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs text-muted">
+            <span id="fare-label">2 Verified Pros × 2.0 hrs (₹149/hr)</span>
+            <span id="fare-sub" class="font-mono font-semibold text-ink">₹596</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-muted">
+            <span>Nybrix Flat Trust &amp; Shield Fee</span>
+            <span class="font-mono font-semibold text-success">₹29</span>
+          </div>
+          <div class="h-px bg-line my-0.5"></div>
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-ink">Total All-In Estimate</span>
+            <span id="fare-total" class="font-mono font-extrabold text-lg text-brand">₹625</span>
+          </div>
+        </section>
+
+        <button type="button" onclick="submitWork()" class="w-full min-h-[50px] rounded-full btn-primary font-display font-bold text-[15px] flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          <span>Post &amp; Match Verified Crew</span>
+        </button>
+      </main>
+    </div>
+
+    <div id="match-modal" hidden class="absolute inset-0 z-40 bg-ink/75 backdrop-blur-sm flex items-center justify-center p-6">
+      <div class="w-full rounded-3xl bg-white p-6 text-center flex flex-col items-center gap-3 shadow-2xl">
+        <div class="w-16 h-16 rounded-full bg-brand-soft text-brand flex items-center justify-center animate-pulse">
+          <span class="material-symbols-outlined text-[34px]">radar</span>
+        </div>
+        <h2 class="font-display font-extrabold text-lg text-ink">Matching Verified Crew...</h2>
+        <p id="match-loc-msg" class="text-xs text-muted">Checking Aadhaar &amp; Police-verified pros within 2 km of Green Park, Sector 4.</p>
+        <div class="w-full h-2 rounded-full bg-surface overflow-hidden mt-1">
+          <div id="match-bar" class="h-full bg-brand transition-all duration-300" style="width:25%"></div>
+        </div>
+      </div>
+    </div>
+    <nav id="main-nav" aria-label="Main navigation" class="bg-white/95 backdrop-blur-md border-t border-line grid grid-cols-5 items-center min-h-[68px] px-1">
+      <a href="home_discover.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="text-[11px]">Home</span>
+      </a>
+      <a href="bookings_activity.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+        <span class="text-[11px]">Bookings</span>
+      </a>
+      <a href="post_work.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-brand">
+        <span class="post-fab-icon material-symbols-outlined" aria-hidden="true">add_task</span>
+        <span class="text-[11px] font-bold">Post Work</span>
+      </a>
+      <a href="messages_support.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+        <span class="text-[11px]">Support</span>
+      </a>
+      <a href="my_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="text-[11px]">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const savedLoc = localStorage.getItem('nybrix_location');
+    if (savedLoc) document.getElementById('match-loc-msg').textContent = 'Checking Aadhaar & Police-verified pros within 2 km of ' + savedLoc + '.';
+    let rate = 149, pros = 2, hrs = 2.0;
+    function updateFare() {
+      const sub = Math.round(rate * pros * hrs);
+      document.getElementById('pro-count').textContent = pros;
+      document.getElementById('pro-hours').textContent = hrs.toFixed(1);
+      document.getElementById('fare-label').textContent = `${pros} Verified Pro${pros>1?'s':''} × ${hrs.toFixed(1)} hrs (₹${rate}/hr)`;
+      document.getElementById('fare-sub').textContent = `₹${sub}`;
+      document.getElementById('fare-total').textContent = `₹${sub + 29}`;
+    }
+    function chgCount(d) { pros = Math.max(1, Math.min(6, pros + d)); updateFare(); }
+    function chgHours(d) { hrs = Math.max(0.5, Math.min(8, hrs + d)); updateFare(); }
+    function setWorkType(name, r, txt, btn) {
+      rate = r;
+      document.getElementById('job-desc').value = txt;
+      document.querySelectorAll('.wt-btn').forEach(b => b.className = 'wt-btn p-2.5 rounded-xl bg-white border border-line text-ink flex flex-col items-center gap-1 text-[11px] font-semibold');
+      btn.className = 'wt-btn p-2.5 rounded-xl bg-brand text-white flex flex-col items-center gap-1 text-[11px] font-bold';
+      updateFare();
+    }
+    function pickSlot(btn) {
+      document.querySelectorAll('.slot-btn').forEach(b => b.className = 'slot-btn py-2 rounded-xl bg-surface border border-line text-xs font-semibold text-ink');
+      btn.className = 'slot-btn py-2 rounded-xl bg-brand text-white text-xs font-bold';
+    }
+    function submitWork() {
+      const m = document.getElementById('match-modal');
+      const bar = document.getElementById('match-bar');
+      m.hidden = false;
+      setTimeout(() => bar.style.width = '70%', 350);
+      setTimeout(() => bar.style.width = '100%', 850);
+      setTimeout(() => window.location.href = 'booking_tracking.html', 1250);
+    }
+    updateFare();
+  </script>
+</body>
+</html>

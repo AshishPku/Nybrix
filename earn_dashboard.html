@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Partner Jobs | Nybrix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#0F766E',
+            'brand-light': '#14B8A6',
+            'brand-soft': '#CCFBF1',
+            'brand-tint': '#F0FDFA',
+            'accent': '#F59E0B',
+            'accent-deep': '#D97706',
+            'accent-soft': '#FEF3C7',
+            'surface': '#F5F9F8',
+            'card': '#FFFFFF',
+            'ink': '#0F172A',
+            'muted': '#64748B',
+            'line': '#E2ECE9',
+            'success': '#15803D',
+            'danger': '#DC2626',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Chivo Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --nb-bg: #F5F9F8;
+      --nb-surface: #FFFFFF;
+      --nb-ink: #0F172A;
+      --nb-muted: #64748B;
+      --nb-primary: #0F766E;
+      --nb-accent: #F59E0B;
+      --nb-border: #E2ECE9;
+      --nb-shadow: 0 10px 28px rgba(15, 118, 110, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0F766E, #0D9488);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-accent {
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.24);
+      transition: transform 0.16s ease;
+    }
+    .btn-accent:active { transform: scale(0.97); }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid var(--nb-border);
+      box-shadow: var(--nb-shadow);
+    }
+    .post-fab-icon {
+      width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: linear-gradient(145deg, #0F766E, #14B8A6); color: #FFFFFF; font-size: 26px;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.34), 0 0 0 4px #E6FAF6;
+      margin-top: -16px;
+      transition: transform 0.16s ease;
+    }
+    .post-fab-icon:active { transform: scale(0.93); }
+
+    /* Desktop Android Device Presentation Board */
+    html, body { min-height: 100%; background: #E6EFEF; margin: 0; font-family: 'Inter', sans-serif; color: var(--nb-ink); }
+    body {
+      min-height: 100vh; padding: 54px 20px 36px; display: flex; align-items: flex-start; justify-content: center; position: relative;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.9), transparent 32%), radial-gradient(circle at 85% 85%, rgba(20,184,166,0.18), transparent 38%);
+    }
+    body::before {
+      content: "NYBRIX / VERIFIED WORK NEAR ME • ANDROID PROTOTYPE";
+      position: absolute; top: 20px; left: 26px; font: 800 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: #335552;
+    }
+    body::after {
+      content: "MATERIAL 3 LIGHT • 390 × 844";
+      position: absolute; top: 20px; right: 26px; font: 700 10px Inter, Arial, sans-serif; letter-spacing: .12em; color: #5C7A77;
+    }
+    .app-shell {
+      width: 390px; max-width: 390px; height: min(844px, calc(100vh - 96px)); min-height: 660px; max-height: 844px;
+      margin: 0 auto; position: relative; overflow: hidden;
+      border: 9px solid #0F172A; border-radius: 42px; background: var(--nb-bg);
+      box-shadow: 0 0 0 1px #FFFFFF, 0 26px 70px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column;
+    }
+    .app-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    nav[aria-label="Main navigation"] {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 30;
+    }
+
+    /* Native Full-Screen Smooth Experience on Mobile Android Devices */
+    @media (max-width: 480px) {
+      body { padding: 0 !important; background: var(--nb-bg) !important; }
+      body::before, body::after { display: none !important; }
+      .app-shell {
+        width: 100vw !important; max-width: 100vw !important;
+        height: 100dvh !important; max-height: none !important; min-height: 100dvh !important;
+        border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-scroll pb-[88px]">
+      <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-line px-4 pt-3.5 pb-3 flex items-center justify-between gap-2">
+        <button type="button" onclick="openLocModal()" aria-label="Change service area" class="flex items-center gap-2 min-w-0 text-left group">
+          <span class="w-9 h-9 rounded-full bg-accent-soft text-accent-deep flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">my_location</span>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold text-accent-deep uppercase tracking-wider">Nybrix Partner</p>
+            <p class="font-display font-bold text-sm text-ink flex items-center gap-1">
+              <span id="active-loc-text" class="truncate">Green Park, Sector 4</span>
+              <span class="material-symbols-outlined text-[18px] text-brand group-hover:translate-y-0.5 transition-transform">keyboard_arrow_down</span>
+            </p>
+          </div>
+        </button>
+
+        <button id="online-btn" type="button" onclick="toggleOnline()" class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-success text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
+          <span id="online-dot" class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+          <span id="online-txt">ONLINE</span>
+        </button>
+      </header>
+
+      <main class="px-4 pt-4 flex flex-col gap-4">
+        <!-- Partner Earnings Banner -->
+        <section class="rounded-2xl bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white p-4 shadow-lg flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-300 uppercase font-bold tracking-wider">Today's Take-Home (92%)</p>
+              <p class="font-mono font-extrabold text-2xl text-amber-300 mt-0.5">₹1,240</p>
+            </div>
+            <a href="earn_wallet.html" class="px-3 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-white">Withdraw →</a>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+            <div><p class="font-mono font-bold text-sm">2</p><p class="text-[10px] text-slate-300">Shifts Done</p></div>
+            <div><p class="font-mono font-bold text-sm text-emerald-300">4.9 ★</p><p class="text-[10px] text-slate-300">Rating</p></div>
+            <div><p class="font-mono font-bold text-sm">5 km</p><p class="text-[10px] text-slate-300">Radius</p></div>
+          </div>
+        </section>
+
+        <!-- Skill Filter Chips -->
+        <section class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" onclick="filterEarn('all', this)" class="ep-chip shrink-0 px-3.5 py-1.5 rounded-full bg-brand text-white text-xs font-bold">All Nearby (3)</button>
+          <button type="button" onclick="filterEarn('cleaning', this)" class="ep-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Cleaning</button>
+          <button type="button" onclick="filterEarn('catering', this)" class="ep-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Catering</button>
+          <button type="button" onclick="filterEarn('childcare', this)" class="ep-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Childcare</button>
+          <button type="button" onclick="filterEarn('tuition', this)" class="ep-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Tuition</button>
+        </section>
+
+        <!-- Incoming Customer Work Requests -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-base text-ink">Incoming Work Requests</h2>
+            <span class="text-[11px] font-semibold text-brand">Instant UPI Pay</span>
+          </div>
+
+          <article data-cat="cleaning" class="ep-card p-4 rounded-2xl card-soft border-l-4 border-l-brand flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-brand-soft text-brand text-[10px] font-bold">CLEANING • 1.2 KM AWAY</span>
+              <span class="font-mono font-extrabold text-base text-success">₹550 <span class="text-[10px] text-muted font-sans">net</span></span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm text-ink">2 BHK Flat Cleaning (2 Hours)</h3>
+              <p class="text-xs text-muted mt-0.5">Tomorrow 10:00 AM • Tower B, Green Park • Sweeping, mopping &amp; 2 bathrooms</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="skipCard(this)" class="px-4 py-2 rounded-full bg-surface border border-line text-xs font-semibold text-muted">Skip</button>
+              <a href="earn_active_job.html" class="flex-1 py-2 rounded-full btn-primary text-center text-xs font-bold">Accept Shift</a>
+            </div>
+          </article>
+
+          <article data-cat="catering" class="ep-card p-4 rounded-2xl card-soft border-l-4 border-l-accent flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent-deep text-[10px] font-bold">EVENT CATERING • 1.8 KM AWAY</span>
+              <span class="font-mono font-extrabold text-base text-success">₹460 <span class="text-[10px] text-muted font-sans">net</span></span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm text-ink">Birthday Dinner Server (4 Hours)</h3>
+              <p class="text-xs text-muted mt-0.5">Saturday 6:30 PM • Palm Grove Society • Uniformed serving for 35 guests</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="skipCard(this)" class="px-4 py-2 rounded-full bg-surface border border-line text-xs font-semibold text-muted">Skip</button>
+              <a href="earn_active_job.html" class="flex-1 py-2 rounded-full btn-accent text-center text-xs font-bold">Accept Shift</a>
+            </div>
+          </article>
+
+          <article data-cat="tuition" class="ep-card p-4 rounded-2xl card-soft border-l-4 border-l-indigo-500 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">HOME TUITION • 0.9 KM AWAY</span>
+              <span class="font-mono font-extrabold text-base text-success">₹458 <span class="text-[10px] text-muted font-sans">net</span></span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm text-ink">Class 8 Math Exam Revision (2 Hours)</h3>
+              <p class="text-xs text-muted mt-0.5">Today 5:00 PM • Sector 4 Residency • Algebra &amp; Geometry practice</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="skipCard(this)" class="px-4 py-2 rounded-full bg-surface border border-line text-xs font-semibold text-muted">Skip</button>
+              <a href="earn_active_job.html" class="flex-1 py-2 rounded-full btn-primary text-center text-xs font-bold">Accept Shift</a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Interactive Change Location Bottom Sheet -->
+    <div id="loc-modal" hidden class="absolute inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-end justify-center">
+      <div class="w-full rounded-t-3xl bg-white p-5 flex flex-col gap-3.5 shadow-2xl max-h-[82%] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-extrabold text-base text-ink">Change Service Location</h2>
+          <button type="button" onclick="closeLocModal()" aria-label="Close location picker" class="w-8 h-8 rounded-full bg-surface border border-line flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="useCurrentGPS()" class="w-full p-3 rounded-2xl bg-brand-tint border border-brand-soft flex items-center gap-3 text-left hover:bg-brand-soft/60 transition-colors">
+          <span class="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">my_location</span>
+          </span>
+          <div>
+            <p class="font-display font-bold text-xs text-brand">Use Current GPS Location</p>
+            <p class="text-[11px] text-muted">Auto-detect nearby locality &amp; verified pros</p>
+          </div>
+        </button>
+
+        <form class="flex items-center gap-2" onsubmit="event.preventDefault(); applyCustomLoc();">
+          <input id="custom-loc-in" type="text" placeholder="Enter area, society or pincode..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-line text-xs text-ink focus:border-brand focus:ring-0">
+          <button type="submit" class="px-4 py-2.5 rounded-xl btn-primary text-xs font-bold shrink-0">Save</button>
+        </form>
+
+        <div class="flex flex-col gap-1.5">
+          <p class="text-[10px] font-bold text-muted uppercase tracking-wider">Saved &amp; Popular Localities</p>
+          <button type="button" onclick="selectLoc('Green Park, Sector 4')" class="loc-opt p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between text-left hover:border-brand">
+            <span class="text-xs font-semibold text-ink">Green Park, Sector 4</span>
+            <span class="text-[10px] font-bold text-brand">Home</span>
+          </button>
+          <button type="button" onclick="selectLoc('Lalpur Chowk, Ranchi')" class="loc-opt p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between text-left hover:border-brand">
+            <span class="text-xs font-semibold text-ink">Lalpur Chowk, Ranchi</span>
+            <span class="text-[10px] text-muted">1.8 km</span>
+          </button>
+          <button type="button" onclick="selectLoc('Kanke Road, Sector 2')" class="loc-opt p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between text-left hover:border-brand">
+            <span class="text-xs font-semibold text-ink">Kanke Road, Sector 2</span>
+            <span class="text-[10px] text-muted">3.2 km</span>
+          </button>
+          <button type="button" onclick="selectLoc('Harmu Housing Colony')" class="loc-opt p-2.5 rounded-xl bg-surface border border-line flex items-center justify-between text-left hover:border-brand">
+            <span class="text-xs font-semibold text-ink">Harmu Housing Colony</span>
+            <span class="text-[10px] text-muted">4.1 km</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="loc-toast" hidden class="absolute bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold shadow-lg whitespace-nowrap"></div>
+
+    <nav id="main-nav" aria-label="Main navigation" class="bg-white/95 backdrop-blur-md border-t border-line grid grid-cols-5 items-center min-h-[68px] px-1">
+      <a href="earn_dashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2 text-brand font-bold">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">work</span>
+        <span class="text-[11px]">Jobs</span>
+      </a>
+      <a href="earn_active_job.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment_turned_in</span>
+        <span class="text-[11px]">My Shifts</span>
+      </a>
+      <a href="earn_wallet.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+        <span class="text-[11px]">Earnings</span>
+      </a>
+      <a href="messages_support.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+        <span class="text-[11px]">Support</span>
+      </a>
+      <a href="earn_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">badge</span>
+        <span class="text-[11px]">Partner</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    localStorage.setItem('nybrix_role', 'earn');
+    let isOnline = true;
+    function toggleOnline() {
+      isOnline = !isOnline;
+      const btn = document.getElementById('online-btn');
+      const dot = document.getElementById('online-dot');
+      const txt = document.getElementById('online-txt');
+      if (isOnline) {
+        btn.className = 'px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-success text-[11px] font-extrabold flex items-center gap-1.5 shrink-0';
+        dot.className = 'w-2 h-2 rounded-full bg-success animate-pulse';
+        txt.textContent = 'ONLINE';
+        showLocToast('You are ONLINE — receiving nearby work alerts');
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-muted text-[11px] font-extrabold flex items-center gap-1.5 shrink-0';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        txt.textContent = 'OFFLINE';
+        showLocToast('You are OFFLINE — work alerts paused');
+      }
+    }
+    function filterEarn(cat, btn) {
+      document.querySelectorAll('.ep-chip').forEach(b => b.className = 'ep-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold');
+      btn.className = 'ep-chip shrink-0 px-3.5 py-1.5 rounded-full bg-brand text-white text-xs font-bold';
+      document.querySelectorAll('.ep-card').forEach(c => c.hidden = !(cat === 'all' || c.dataset.cat === cat));
+    }
+    function skipCard(btn) {
+      btn.closest('.ep-card').hidden = true;
+      showLocToast('Request skipped — finding next nearby shift');
+    }
+
+    function loadSavedLoc() {
+      const saved = localStorage.getItem('nybrix_location');
+      if (saved) {
+        const el = document.getElementById('active-loc-text');
+        if (el) el.textContent = saved;
+      }
+    }
+    function openLocModal() {
+      document.getElementById('loc-modal').hidden = false;
+    }
+    function closeLocModal() {
+      document.getElementById('loc-modal').hidden = true;
+    }
+    function selectLoc(name) {
+      localStorage.setItem('nybrix_location', name);
+      const el = document.getElementById('active-loc-text');
+      if (el) el.textContent = name;
+      closeLocModal();
+      showLocToast('Location updated to ' + name);
+    }
+    function applyCustomLoc() {
+      const val = document.getElementById('custom-loc-in').value.trim();
+      if (!val) return;
+      document.getElementById('custom-loc-in').value = '';
+      selectLoc(val);
+    }
+    function useCurrentGPS() {
+      selectLoc('Bariatu Residency, Ranchi');
+    }
+    function showLocToast(msg) {
+      const t = document.getElementById('loc-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2200);
+    }
+    loadSavedLoc();
+
+  </script>
+</body>
+</html>

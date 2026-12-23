@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sign In & Setup | Nybrix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#0F766E',
+            'brand-light': '#14B8A6',
+            'brand-soft': '#CCFBF1',
+            'brand-tint': '#F0FDFA',
+            'accent': '#F59E0B',
+            'accent-deep': '#D97706',
+            'accent-soft': '#FEF3C7',
+            'surface': '#F5F9F8',
+            'card': '#FFFFFF',
+            'ink': '#0F172A',
+            'muted': '#64748B',
+            'line': '#E2ECE9',
+            'success': '#15803D',
+            'danger': '#DC2626',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"Chivo Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '22px',
+            'full': '9999px',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --nb-bg: #F5F9F8;
+      --nb-surface: #FFFFFF;
+      --nb-ink: #0F172A;
+      --nb-muted: #64748B;
+      --nb-primary: #0F766E;
+      --nb-accent: #F59E0B;
+      --nb-border: #E2ECE9;
+      --nb-shadow: 0 10px 28px rgba(15, 118, 110, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0F766E, #0D9488);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-accent {
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.24);
+      transition: transform 0.16s ease;
+    }
+    .btn-accent:active { transform: scale(0.97); }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid var(--nb-border);
+      box-shadow: var(--nb-shadow);
+    }
+    .post-fab-icon {
+      width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: linear-gradient(145deg, #0F766E, #14B8A6); color: #FFFFFF; font-size: 26px;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.34), 0 0 0 4px #E6FAF6;
+      margin-top: -16px;
+      transition: transform 0.16s ease;
+    }
+    .post-fab-icon:active { transform: scale(0.93); }
+
+    /* Desktop Android Device Presentation Board */
+    html, body { min-height: 100%; background: #E6EFEF; margin: 0; font-family: 'Inter', sans-serif; color: var(--nb-ink); }
+    body {
+      min-height: 100vh; padding: 54px 20px 36px; display: flex; align-items: flex-start; justify-content: center; position: relative;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.9), transparent 32%), radial-gradient(circle at 85% 85%, rgba(20,184,166,0.18), transparent 38%);
+    }
+    body::before {
+      content: "NYBRIX / VERIFIED WORK NEAR ME • ANDROID PROTOTYPE";
+      position: absolute; top: 20px; left: 26px; font: 800 11px Inter, Arial, sans-serif; letter-spacing: .16em; color: #335552;
+    }
+    body::after {
+      content: "MATERIAL 3 LIGHT • 390 × 844";
+      position: absolute; top: 20px; right: 26px; font: 700 10px Inter, Arial, sans-serif; letter-spacing: .12em; color: #5C7A77;
+    }
+    .app-shell {
+      width: 390px; max-width: 390px; height: min(844px, calc(100vh - 96px)); min-height: 660px; max-height: 844px;
+      margin: 0 auto; position: relative; overflow: hidden;
+      border: 9px solid #0F172A; border-radius: 42px; background: var(--nb-bg);
+      box-shadow: 0 0 0 1px #FFFFFF, 0 26px 70px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column;
+    }
+    .app-scroll {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    nav[aria-label="Main navigation"] {
+      position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: 30;
+    }
+
+    /* Native Full-Screen Smooth Experience on Mobile Android Devices */
+    @media (max-width: 480px) {
+      body { padding: 0 !important; background: var(--nb-bg) !important; }
+      body::before, body::after { display: none !important; }
+      .app-shell {
+        width: 100vw !important; max-width: 100vw !important;
+        height: 100dvh !important; max-height: none !important; min-height: 100dvh !important;
+        border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-scroll px-5 py-6 flex flex-col gap-6">
+      <header class="flex items-center justify-between">
+        <a href="splash_onboarding.html" aria-label="Back" class="w-10 h-10 rounded-full bg-white border border-line flex items-center justify-center text-ink">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <span class="font-display font-bold text-lg text-ink">Ny<span class="text-brand">brix</span></span>
+        <div class="w-10"></div>
+      </header>
+
+      <!-- Step 1: Role + Mobile Number -->
+      <main id="step-phone" class="flex-1 flex flex-col gap-5">
+        <div>
+          <h1 class="font-display text-2xl font-extrabold text-ink">Welcome to Nybrix</h1>
+          <p id="role-subtitle" class="text-sm text-muted mt-1">Sign in with your mobile number to post tasks or hire verified pros nearby.</p>
+        </div>
+
+        <div class="grid grid-cols-2 p-1 rounded-full bg-white border border-line gap-1">
+          <button id="role-hire" type="button" onclick="setRole('hire')" class="py-2 rounded-full bg-brand text-white text-xs font-bold transition-colors">I Need Work Done</button>
+          <button id="role-earn" type="button" onclick="setRole('earn')" class="py-2 rounded-full text-muted text-xs font-semibold transition-colors">I Want to Earn</button>
+        </div>
+
+        <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); goStep('step-otp');">
+          <div class="flex flex-col gap-1.5">
+            <label for="phone-in" class="text-xs font-semibold text-ink">Mobile Number</label>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-3 rounded-xl bg-white border border-line font-mono text-sm font-semibold text-ink">+91</span>
+              <input id="phone-in" type="tel" value="98765 43210" class="flex-1 px-3.5 py-3 rounded-xl bg-white border border-line text-sm font-mono text-ink focus:border-brand focus:ring-0">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full min-h-[48px] rounded-full btn-primary font-display font-bold text-[15px]">
+            Send 4-Digit OTP
+          </button>
+        </form>
+
+        <div id="role-info-box" class="p-3.5 rounded-2xl bg-brand-tint border border-brand-soft flex items-start gap-3">
+          <span class="material-symbols-outlined text-brand text-[20px] mt-0.5">verified_user</span>
+          <p id="role-info-text" class="text-xs text-ink leading-relaxed"><strong>Privacy First:</strong> Your phone number is always masked when chatting or calling service professionals.</p>
+        </div>
+      </main>
+
+      <!-- Step 2: OTP -->
+      <main id="step-otp" hidden class="flex-1 flex flex-col gap-5">
+        <div>
+          <h1 class="font-display text-2xl font-extrabold text-ink">Verify OTP</h1>
+          <p class="text-sm text-muted mt-1">Enter the 4-digit code sent to <strong class="font-mono text-ink">+91 98765 43210</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-3">
+          <input type="text" maxlength="1" value="5" class="h-14 text-center rounded-xl bg-white border-2 border-brand font-mono text-xl font-bold text-ink">
+          <input type="text" maxlength="1" value="1" class="h-14 text-center rounded-xl bg-white border-2 border-brand font-mono text-xl font-bold text-ink">
+          <input type="text" maxlength="1" value="8" class="h-14 text-center rounded-xl bg-white border-2 border-brand font-mono text-xl font-bold text-ink">
+          <input type="text" maxlength="1" value="4" class="h-14 text-center rounded-xl bg-white border-2 border-brand font-mono text-xl font-bold text-ink">
+        </div>
+
+        <button type="button" onclick="continueAfterOtp()" class="w-full min-h-[48px] rounded-full btn-primary font-display font-bold text-[15px]">
+          Verify &amp; Continue
+        </button>
+        <button type="button" onclick="goStep('step-phone')" class="text-xs font-semibold text-brand text-center">Change mobile number</button>
+      </main>
+
+      <!-- Step 3A: Customer (I Need Work Done) Setup -->
+      <main id="step-loc-hire" hidden class="flex-1 flex flex-col gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-[10px] font-bold uppercase">Customer Setup</span>
+          <h1 class="font-display text-2xl font-extrabold text-ink mt-1">Set your locality</h1>
+          <p class="text-sm text-muted mt-1">Helps us match verified pros within 2–3 km of your doorstep.</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div>
+            <label class="text-xs font-semibold text-ink">Full Name</label>
+            <input id="hire-name" type="text" value="Aarav Sharma" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-ink">Locality / Society</label>
+            <input id="hire-loc" type="text" value="Green Park, Sector 4" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-ink">Home Size (Optional)</label>
+            <div class="grid grid-cols-3 gap-2 mt-1">
+              <button type="button" onclick="pickSize(this)" class="sz-btn py-2 rounded-xl bg-white border border-line text-xs font-semibold">1 BHK</button>
+              <button type="button" onclick="pickSize(this)" class="sz-btn py-2 rounded-xl bg-brand text-white border border-brand text-xs font-bold">2 BHK</button>
+              <button type="button" onclick="pickSize(this)" class="sz-btn py-2 rounded-xl bg-white border border-line text-xs font-semibold">3+ BHK</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="finishHireSetup()" class="mt-2 w-full min-h-[48px] rounded-full btn-primary font-display font-bold text-[15px] flex items-center justify-center gap-2">
+          <span>Enter Nybrix</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+      </main>
+
+      <!-- Step 3B: Partner (I Want to Earn) Setup — Skills, Radius & KYC (NO 1 BHK / 2 BHK) -->
+      <main id="step-loc-earn" hidden class="flex-1 flex flex-col gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent-deep text-[10px] font-bold uppercase">Partner Onboarding</span>
+          <h1 class="font-display text-2xl font-extrabold text-ink mt-1">Set up your work profile</h1>
+          <p class="text-sm text-muted mt-1">Choose your skills and service area to receive paid work requests nearby.</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div>
+            <label class="text-xs font-semibold text-ink">Your Full Name</label>
+            <input id="earn-name" type="text" value="Priya Devi" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-ink">Base Work Area / Locality</label>
+            <input id="earn-loc" type="text" value="Green Park, Sector 4" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm">
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-ink">Select Skills You Offer (Tap multiple)</label>
+            <div class="flex flex-wrap gap-2 mt-1.5">
+              <button type="button" onclick="toggleSkill(this)" class="sk-chip px-3 py-1.5 rounded-full bg-brand text-white text-xs font-bold">✓ Home Cleaning</button>
+              <button type="button" onclick="toggleSkill(this)" class="sk-chip px-3 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Event Catering</button>
+              <button type="button" onclick="toggleSkill(this)" class="sk-chip px-3 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Childcare</button>
+              <button type="button" onclick="toggleSkill(this)" class="sk-chip px-3 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Local Tuition</button>
+              <button type="button" onclick="toggleSkill(this)" class="sk-chip px-3 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Kitchen Help</button>
+              <button type="button" onclick="toggleSkill(this)" class="sk-chip px-3 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold">Elder Care</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-ink">Preferred Travel Radius</label>
+            <div class="grid grid-cols-3 gap-2 mt-1">
+              <button type="button" onclick="pickRadius(this)" class="rad-btn py-2 rounded-xl bg-white border border-line text-xs font-semibold">Within 2 km</button>
+              <button type="button" onclick="pickRadius(this)" class="rad-btn py-2 rounded-xl bg-brand text-white border border-brand text-xs font-bold">Within 5 km</button>
+              <button type="button" onclick="pickRadius(this)" class="rad-btn py-2 rounded-xl bg-white border border-line text-xs font-semibold">Within 10 km</button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-success text-[20px]">verified</span>
+            <p class="text-[11px] text-ink leading-snug"><strong>Aadhaar e-KYC &amp; Police Check:</strong> Keep 92% of every shift payout directly in your UPI.</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="finishEarnSetup()" class="mt-1 w-full min-h-[48px] rounded-full btn-accent font-display font-bold text-[15px] flex items-center justify-center gap-2">
+          <span>Start Earning on Nybrix</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+      </main>
+    </div>
+  </div>
+  <script>
+    let selectedRole = 'hire';
+    function setRole(r) {
+      selectedRole = r;
+      const h = document.getElementById('role-hire'), e = document.getElementById('role-earn');
+      const sub = document.getElementById('role-subtitle');
+      const info = document.getElementById('role-info-text');
+      if (r === 'hire') {
+        h.className = 'py-2 rounded-full bg-brand text-white text-xs font-bold transition-colors';
+        e.className = 'py-2 rounded-full text-muted text-xs font-semibold transition-colors';
+        sub.textContent = 'Sign in with your mobile number to post tasks or hire verified pros nearby.';
+        info.innerHTML = '<strong>Privacy First:</strong> Your phone number is always masked when chatting or calling service professionals.';
+      } else {
+        e.className = 'py-2 rounded-full bg-brand text-white text-xs font-bold transition-colors';
+        h.className = 'py-2 rounded-full text-muted text-xs font-semibold transition-colors';
+        sub.textContent = 'Sign in as a Nybrix Partner to accept short-term local work and get instant UPI payouts.';
+        info.innerHTML = '<strong>Partner Promise:</strong> Keep 92% of your earnings, zero hidden penalties, and 24/7 partner safety SOS.';
+      }
+    }
+    function goStep(id) {
+      ['step-phone', 'step-otp', 'step-loc-hire', 'step-loc-earn'].forEach(s => document.getElementById(s).hidden = (s !== id));
+    }
+    function continueAfterOtp() {
+      goStep(selectedRole === 'earn' ? 'step-loc-earn' : 'step-loc-hire');
+    }
+    function pickSize(btn) {
+      document.querySelectorAll('.sz-btn').forEach(b => b.className = 'sz-btn py-2 rounded-xl bg-white border border-line text-xs font-semibold');
+      btn.className = 'sz-btn py-2 rounded-xl bg-brand text-white border border-brand text-xs font-bold';
+    }
+    function pickRadius(btn) {
+      document.querySelectorAll('.rad-btn').forEach(b => b.className = 'rad-btn py-2 rounded-xl bg-white border border-line text-xs font-semibold');
+      btn.className = 'rad-btn py-2 rounded-xl bg-brand text-white border border-brand text-xs font-bold';
+    }
+    function toggleSkill(btn) {
+      const active = btn.classList.contains('bg-brand');
+      if (active) {
+        btn.className = 'sk-chip px-3 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-semibold';
+        btn.textContent = btn.textContent.replace('✓ ', '');
+      } else {
+        btn.className = 'sk-chip px-3 py-1.5 rounded-full bg-brand text-white text-xs font-bold';
+        btn.textContent = '✓ ' + btn.textContent;
+      }
+    }
+    function finishHireSetup() {
+      localStorage.setItem('nybrix_role', 'hire');
+      const loc = document.getElementById('hire-loc').value.trim();
+      if (loc) localStorage.setItem('nybrix_location', loc);
+      window.location.href = 'home_discover.html';
+    }
+    function finishEarnSetup() {
+      localStorage.setItem('nybrix_role', 'earn');
+      const loc = document.getElementById('earn-loc').value.trim();
+      if (loc) localStorage.setItem('nybrix_location', loc);
+      window.location.href = 'earn_dashboard.html';
+    }
+  </script>
+</body>
+</html>

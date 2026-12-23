@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190">
+  <rect width="360" height="190" fill="#E6F4F1"/>
+  <!-- City blocks -->
+  <rect x="18" y="18" width="84" height="52" rx="8" fill="#D1EAE4"/>
+  <rect x="122" y="18" width="104" height="52" rx="8" fill="#D1EAE4"/>
+  <rect x="246" y="18" width="96" height="52" rx="8" fill="#D1EAE4"/>
+  <rect x="18" y="92" width="104" height="78" rx="8" fill="#D1EAE4"/>
+  <rect x="142" y="92" width="94" height="78" rx="8" fill="#D1EAE4"/>
+  <rect x="256" y="92" width="86" height="78" rx="8" fill="#D1EAE4"/>
+  <!-- Roads -->
+  <path d="M0 80 H360 M112 0 V190 M236 0 V190" stroke="#FFFFFF" stroke-width="12"/>
+  <!-- Route path -->
+  <path d="M72 130 L112 130 L112 80 L236 80 L286 80" stroke="#0F766E" stroke-width="5" stroke-dasharray="8 6" fill="none" stroke-linecap="round"/>
+  <!-- Pro pin -->
+  <circle cx="72" cy="130" r="14" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="72" cy="130" r="5" fill="#FFFFFF"/>
+  <!-- Home pin -->
+  <circle cx="286" cy="80" r="16" fill="#0F766E" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M279 82 L286 75 L293 82 V88 H279 Z" fill="#FFFFFF"/>
+  <!-- ETA Pill -->
+  <rect x="132" y="48" width="96" height="24" rx="12" fill="#0F172A"/>
+  <text x="180" y="64" text-anchor="middle" font-family="Chivo Mono,monospace" font-size="11" font-weight="600" fill="#FFFFFF">6 MIN AWAY</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="18" fill="url(#g1)"/>
+  <circle cx="270" cy="40" r="65" fill="#FEF3C7" opacity="0.22"/>
+  <path d="M85 135 C85 88 235 88 235 135 Z" fill="#FFFFFF" opacity="0.95"/>
+  <rect x="70" y="135" width="180" height="12" rx="6" fill="#FEF3C7"/>
+  <circle cx="160" cy="84" r="10" fill="#FFFFFF"/>
+  <path d="M135 58 Q140 44 135 34 M160 54 Q165 40 160 30 M185 58 Q190 44 185 34" stroke="#FEF3C7" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <text x="160" y="175" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">EVENT CATERING &amp; SERVING</text>
+</svg>
